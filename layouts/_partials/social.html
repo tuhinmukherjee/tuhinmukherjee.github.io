@@ -1,0 +1,6 @@
+<ul class="social">
+  {{- range site.Params.social }}
+  <li><a href="{{ .url }}" rel="me noopener" aria-label="{{ .name }}" title="{{ .name }}">{{ with resources.Get (printf "icons/%s.svg" (lower .name)) }}{{ replace .Content "<svg " `<svg aria-hidden="true" focusable="false" ` | safeHTML }}{{ else }}{{ .name }}{{ end }}</a></li>
+  {{- end }}
+  {{- with site.Params.email }}<li><a href="mailto:{{ . }}">Email</a></li>{{ end }}
+</ul>

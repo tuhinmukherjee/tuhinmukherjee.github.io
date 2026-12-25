@@ -1,0 +1,10 @@
+{{ define "main" }}
+<main id="main">
+  <header class="pagehead"><div class="wrap"><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}</div></header>
+  <div class="paper"><div class="wrap">
+    {{ $pg := .Paginator }}
+    <div class="entries">{{ range $pg.Pages }}{{ partial "entry.html" . }}{{ end }}</div>
+    {{ if gt $pg.TotalPages 1 }}<nav aria-label="Pagination">{{ with $pg.Prev }}<a class="btn" href="{{ .URL }}">Newer</a>{{ end }} {{ with $pg.Next }}<a class="btn" href="{{ .URL }}">Older</a>{{ end }}</nav>{{ end }}
+  </div></div>
+</main>
+{{ end }}

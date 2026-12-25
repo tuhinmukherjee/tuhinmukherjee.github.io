@@ -1,0 +1,5 @@
+<article class="entry">
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>{{ end }}
+  <p>{{ .Description | default .Summary | plainify | truncate 160 }}</p>
+</article>

@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main id="main">
+  <header class="pagehead"><div class="wrap"><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}</div></header>
+  <div class="paper"><div class="wrap"><div class="entries">{{ range .Pages }}{{ partial "entry.html" . }}{{ end }}</div></div></div>
+</main>
+{{ end }}

@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main id="main">
+  <header class="pagehead"><div class="wrap"><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}</div></header>
+  <div class="paper"><div class="wrap"><p>{{ range .Data.Terms.Alphabetical }}<a class="textlink" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> ({{ .Count }}) &nbsp; {{ end }}</p></div></div>
+</main>
+{{ end }}

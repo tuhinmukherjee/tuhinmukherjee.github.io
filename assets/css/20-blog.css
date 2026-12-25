@@ -1,0 +1,47 @@
+
+.year { margin: 40px 0 8px; font: 500 13px var(--mono); letter-spacing: 0.2em; color: var(--accent); }
+.entry { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.entry h3 { margin: 0; font-size: 24px; }
+.entry h3 a { text-decoration: none; }
+.entry h3 a::after { content: ""; position: absolute; inset: 0; }
+.entry:hover h3 a { color: var(--accent); }
+.entry p { grid-column: 1 / -1; margin: 0; color: var(--quiet); font-size: 16px; }
+.entry time { font: 13px var(--mono); color: var(--quiet); white-space: nowrap; align-self: center; }
+
+.pagehead { padding: 48px 0 8px; }
+.pagehead h1 { margin: 0 0 14px; font-size: clamp(34px, 7vw, 48px); }
+.lede { margin: 0; color: var(--quiet); font-size: 19px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 16px 0 0; font: 13px var(--mono); color: var(--quiet); }
+.paper { padding-top: 24px; }
+.textlink { font-weight: 600; }
+.btn { font-weight: 600; margin-right: 16px; }
+@media (max-width: 520px) { .entry { grid-template-columns: 1fr; } }
+
+/* Home: the full illustration on the left, the greeting on the right. */
+.hero { position: relative; width: min(1000px, 100vw - 40px); left: 50%; translate: -50% 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; margin-bottom: 24px; }
+.portrait { padding-top: 40px; }
+.figure { width: min(100% - 16px, 460px, (100svh - 170px) * 0.825); margin: 0 auto; }
+/* The shadows follow the drawing's edge; the clip keeps them off its flat bottom. */
+.figure img { display: block; width: 100%; height: auto; clip-path: inset(-60px -60px 0 -60px); filter: drop-shadow(2px 0 0 var(--accent)) drop-shadow(-2px 0 0 var(--accent-2)) drop-shadow(0 -2px 0 var(--accent)) drop-shadow(0 0 22px color-mix(in srgb, var(--accent) 45%, transparent)); }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 0; }
+  .portrait { padding-top: 16px; }
+  .hello { padding: 28px 0; text-align: center; }
+}
+@media (min-width: 1600px) and (min-height: 900px) {
+  .hero { width: 1200px; }
+  .figure { width: min(100% - 16px, 560px, (100svh - 220px) * 0.825); }
+}
+/* The greeting: large, lit, in one colour. */
+.hello h1 { margin: 0; padding-bottom: 0.12em; font-size: clamp(46px, 9vw, 104px); line-height: 1.02; letter-spacing: -0.045em; color: var(--accent); filter: drop-shadow(0 0 24px color-mix(in srgb, var(--accent) 35%, transparent)); }
+@media (min-width: 1600px) and (min-height: 900px) { .hello h1 { font-size: 132px; } }
+@media (prefers-reduced-motion: no-preference) { .hello h1 { animation: arrive 1s 0.2s ease-out both; } }
+@keyframes arrive { from { opacity: 0; translate: 0 28px; } }
+/* Fade the drawing's flat lower edge into the page. */
+.figure { position: relative; }
+.figure::after { content: ""; position: absolute; inset: auto -24px -2px; height: 18%; background: linear-gradient(transparent, var(--bg) 94%); pointer-events: none; }
+.social { display: flex; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; }
+.social a { display: grid; place-items: center; width: 46px; height: 46px; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 18px -2px color-mix(in srgb, var(--accent) 55%, transparent); transition: box-shadow 0.2s; }
+.social a:hover, .social a:focus-visible { box-shadow: 0 0 26px 2px color-mix(in srgb, var(--accent) 70%, transparent); }
+.social svg { width: 20px; height: 20px; fill: currentColor; }
+@media (max-width: 760px) { .social { justify-content: center; } }
