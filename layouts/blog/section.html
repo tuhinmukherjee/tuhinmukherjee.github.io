@@ -1,0 +1,68 @@
+{{ define "main" }}
+{{/* Runs before the posts are drawn, so they never flash. Without JavaScript nothing is hidden. */}}
+<script>if (!sessionStorage.getItem("sworn")) document.documentElement.classList.add("veiled");</script>
+<button type="button" class="oath"><span>I solemnly swear that I am up to no good</span><small>click or scroll</small></button>
+<main id="main">
+  <header class="pagehead"><div class="wrap"><h1>{{ .Title }}</h1>{{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}</div></header>
+  <div class="paper"><div class="wrap">
+    {{ $tags := slice }}
+    {{ range .RegularPages }}{{ range .GetTerms "tags" }}{{ $tags = $tags | append .LinkTitle }}{{ end }}{{ end }}
+    {{ $tags = $tags | uniq | sort }}
+    {{ if gt (len $tags) 1 }}
+    <div class="filters" role="group" aria-label="Filter by tag" hidden>
+      <button type="button" data-tag="" aria-pressed="true">all</button>
+      {{ range $tags }}<button type="button" data-tag="{{ . | urlize }}" aria-pressed="false">{{ . }}</button>{{ end }}
+    </div>
+    {{ end }}
+    {{ range .RegularPages.GroupByDate "2006" }}
+    <section class="log-year">
+      <h2 class="year">{{ .Key }}</h2>
+      <ol class="log">
+        {{ range .Pages }}
+        {{ $terms := .GetTerms "tags" }}
+        <li data-tags="{{ range $terms }}{{ .LinkTitle | urlize }} {{ end }}">
+          <p class="stamp"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time> · {{ .ReadingTime }} min{{ range $terms }} · #{{ .LinkTitle }}{{ end }}</p>
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p class="excerpt">{{ .Description | default .Summary | plainify | truncate 160 }}</p>
+        </li>
+        {{ end }}
+      </ol>
+    </section>
+    {{ else }}
+    <ol class="log"><li><p class="stamp">waiting for the first entry</p><p class="excerpt">Nothing published yet. Check back soon.</p></li></ol>
+    {{ end }}
+  </div></div>
+</main>
+<script>
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains("veiled")) return;
+    const events = ["click", "wheel", "touchmove", "keydown"];
+    const reveal = (e) => {
+      if (e.type === "keydown" && ["Tab", "Shift", "Control", "Alt", "Meta"].includes(e.key)) return;
+      if (e.type === "click" && e.target.closest("a")) return;
+      events.forEach((name) => removeEventListener(name, reveal));
+      sessionStorage.setItem("sworn", "1");
+      root.classList.replace("veiled", "revealing");
+      setTimeout(() => root.classList.remove("revealing"), 2000);
+    };
+    events.forEach((name) => addEventListener(name, reveal, { passive: true }));
+  })();
+  (() => {
+    const bar = document.querySelector(".filters");
+    if (!bar) return;
+    bar.hidden = false;
+    bar.addEventListener("click", (e) => {
+      const button = e.target.closest("button");
+      if (!button) return;
+      const tag = button.dataset.tag;
+      bar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b === button));
+      document.querySelectorAll(".log-year").forEach((year) => {
+        const items = [...year.querySelectorAll("li")];
+        items.forEach((li) => (li.hidden = tag !== "" && !li.dataset.tags.split(" ").includes(tag)));
+        year.hidden = items.every((li) => li.hidden);
+      });
+    });
+  })();
+</script>
+{{ end }}

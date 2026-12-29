@@ -10,7 +10,7 @@
       {{ partial "social.html" . }}
     </div>
   </div>
-  {{ range (where site.RegularPages "Section" "posts").GroupByDate "2006" }}
+  {{ range (where site.RegularPages "Section" "blog").GroupByDate "2006" }}
   <h2 class="year">{{ .Key }}</h2>
   {{ range .Pages }}{{ partial "entry.html" . }}{{ end }}
   {{ end }}

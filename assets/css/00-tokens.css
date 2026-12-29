@@ -1,11 +1,10 @@
-/* Both fonts are SIL Open Font License, self-hosted, Latin subsets. */
-@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-display: swap; src: url("/fonts/space-grotesk.woff2") format("woff2"); }
+/* All fonts are SIL Open Font License, self-hosted, Latin subsets. */
+@font-face { font-family: "Fraunces"; font-weight: 600 700; font-display: swap; src: url("/fonts/fraunces.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-weight: 400 600; font-display: swap; src: url("/fonts/lora.woff2") format("woff2"); }
+@font-face { font-family: "Lora"; font-style: italic; font-weight: 400 600; font-display: swap; src: url("/fonts/lora-italic.woff2") format("woff2"); }
 @font-face { font-family: "Inter"; font-weight: 100 900; font-display: swap; src: url("/fonts/inter.woff2") format("woff2"); }
 
-/* Each palette: page, text, quiet text, two glow colours, highlight, hairline, code. light-dark(light, dark). */
-:root, [data-palette="aurora"] { --bg: light-dark(#f4f7fb, #060a14); --ink: light-dark(#0b1426, #e8eef9); --quiet: light-dark(#4a576e, #93a1ba); --accent: light-dark(#00707a, #45e6dc); --accent-2: light-dark(#4b46c9, #8b7dff); --mark: light-dark(#d5f3f1, #10283a); --rule: light-dark(#dbe3ef, #18233a); --code: #0b1122; --code-ink: #e8eef9; }
-[data-palette="ultraviolet"] { --bg: light-dark(#f7f5fc, #0a0612); --ink: light-dark(#170f2b, #efeafb); --quiet: light-dark(#564d6e, #a398bd); --accent: light-dark(#6a30d6, #b794ff); --accent-2: light-dark(#b0187a, #ff6ec7); --mark: light-dark(#e9defd, #24133f); --rule: light-dark(#e4ddf3, #241a3a); --code: #120c20; --code-ink: #efeafb; }
-[data-palette="signal"] { --bg: light-dark(#f5f7f3, #080a09); --ink: light-dark(#10140f, #e9eee8); --quiet: light-dark(#50584e, #969f94); --accent: light-dark(#3f6b00, #c4ff3d); --accent-2: light-dark(#00725a, #35f0b5); --mark: light-dark(#e3f7bd, #1c2a0c); --rule: light-dark(#dfe4da, #1d241c); --code: #0f130e; --code-ink: #e9eee8; }
+/* page, text, quiet text, two glow colours, highlight, hairline, code. light-dark(light, dark). */
+:root { --bg: light-dark(#f5f7f3, #080a09); --ink: light-dark(#10140f, #e9eee8); --quiet: light-dark(#50584e, #969f94); --accent: light-dark(#3f6b00, #c4ff3d); --accent-2: light-dark(#00725a, #35f0b5); --mark: light-dark(#e3f7bd, #1c2a0c); --rule: light-dark(#dfe4da, #1d241c); --code: #0f130e; --code-ink: #e9eee8; }
 
-:root { --display: "Space Grotesk", system-ui, sans-serif; --sans: "Inter", system-ui, -apple-system, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color-scheme: dark; }
-:root[data-theme="light"] { color-scheme: light; }
+:root { --display: "Fraunces", Georgia, serif; --serif: "Lora", Georgia, serif; --sans: "Inter", system-ui, -apple-system, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; color-scheme: dark; }

@@ -1,5 +1,6 @@
 <header class="nav">
   <nav aria-label="Primary">
     <a href="{{ "/" | relURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a>
+    <a href="{{ "blog/" | relURL }}"{{ if eq .Section "blog" }} aria-current="page"{{ end }}>Muggle Blog</a>
   </nav>
 </header>

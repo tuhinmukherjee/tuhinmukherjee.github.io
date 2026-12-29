@@ -1,46 +1,23 @@
 baseURL: "https://tuhinm.com/"
 title: "tuhinm"
 enableRobotsTXT: true
-enableGitInfo: true # shows the last-change commit in the footer; CI checks out full history
-
-buildDrafts: false
-buildFuture: false
-buildExpired: false
-
-pagination:
-  pagerSize: 30
 
 taxonomies:
   tag: tags
-  category: categories
 
 outputs:
   home: [HTML, RSS]
   section: [HTML, RSS]
 
-minify:
-  disableXML: true
-
 markup:
   highlight:
-    noClasses: false # token colours live in assets/css/50-prose.css
+    noClasses: false # code colours live in assets/css/50-prose.css
     guessSyntax: true
-  goldmark:
-    renderer:
-      unsafe: false
-  tableOfContents:
-    startLevel: 2
-    endLevel: 3
 
 params:
-  palette: "signal" # aurora, ultraviolet or signal (assets/css/00-tokens.css)
-  tagline: "Cloud, machine learning and system design"
   description: "Tuhin writes about and builds cloud, machine learning and system design. Work, writing and notes from tuhinm.com."
   author: "Tuhin"
   surname: "Mukherjee"
-  dateFormat: "2006-01-02"
-
-  # Add `email: you@example.com` here to show it on the About page and in the footer.
   social:
     - name: GitHub
       url: "https://github.com/tuhinmukherjee"

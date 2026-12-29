@@ -1,6 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding-inline: env(safe-area-inset-left) env(safe-area-inset-right); background: var(--bg); color: var(--ink); font: 400 17px/1.7 var(--sans); -webkit-font-smoothing: antialiased; text-transform: lowercase; }
+/* Everything reads in lowercase; code keeps its case because it matters there. */
+button { text-transform: inherit; }
+pre, code, kbd, samp { text-transform: none; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 4px; }
 a:hover { color: var(--accent); }

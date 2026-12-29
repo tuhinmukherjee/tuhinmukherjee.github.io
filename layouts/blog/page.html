@@ -5,7 +5,7 @@
     <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time><span>{{ .ReadingTime }} min read</span>{{ range .GetTerms "tags" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
     {{ if or .Params.toc .Params.showtoc }}<nav class="toc" aria-label="Contents">{{ .TableOfContents }}</nav>{{ end }}
     <article class="prose">{{ .Content }}</article>
-    <p><a class="textlink" href="{{ "posts/" | relURL }}">All articles</a></p>
+    <p><a class="textlink" href="{{ "blog/" | relURL }}">All posts</a></p>
   </div></div>
 </main>
 {{ end }}

@@ -45,3 +45,38 @@
 .social a:hover, .social a:focus-visible { box-shadow: 0 0 26px 2px color-mix(in srgb, var(--accent) 70%, transparent); }
 .social svg { width: 20px; height: 20px; fill: currentColor; }
 @media (max-width: 760px) { .social { justify-content: center; } }
+
+/* Blog index: posts as a log, one lit node per entry on a thin spine. */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters button { padding: 4px 14px; border: 1px solid var(--rule); border-radius: 99px; background: none; color: var(--quiet); font: 13px var(--mono); cursor: pointer; }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.log { margin: 0; padding: 0; list-style: none; }
+.log li { position: relative; padding: 0 0 32px 28px; }
+.log li::before { content: ""; position: absolute; left: 4px; top: 8px; bottom: -8px; width: 1px; background: var(--rule); }
+.log li:last-child::before { display: none; }
+.log li::after { content: ""; position: absolute; left: 0; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.log li:hover::after { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+.log .stamp { margin: 0; font: 13px/1.7 var(--mono); color: var(--quiet); }
+.log h3 { margin: 4px 0; font-size: 22px; }
+.log h3 a { text-decoration: none; }
+.log h3 a::after { content: ""; position: absolute; inset: 0; }
+.log li:hover h3 a { color: var(--accent); }
+.log .excerpt { margin: 0; color: var(--quiet); font-size: 16px; }
+
+/* The oath: the blog stays blank until the visitor swears to it, then inks itself in. */
+.oath { display: none; }
+.veiled .oath, .revealing .oath { position: fixed; inset: 0; z-index: 1; display: grid; place-content: center; gap: 18px; padding: 24px; border: 0; background: none; color: var(--ink); text-align: center; cursor: pointer; }
+.veiled .nav { position: relative; z-index: 2; }
+.oath span { font: italic 400 clamp(22px, 4vw, 30px)/1.4 var(--serif); }
+.oath small { font: 12px var(--mono); letter-spacing: 0.2em; color: var(--quiet); }
+.veiled main, .veiled .foot { visibility: hidden; }
+.revealing .oath { pointer-events: none; animation: vanish 0.6s ease-in forwards; }
+.revealing .pagehead, .revealing .filters, .revealing .log li, .revealing .foot { animation: ink 0.9s ease-out both; animation-delay: 0.35s; }
+.revealing .filters { animation-delay: 0.5s; }
+.revealing .log li { animation-delay: 0.65s; }
+.revealing .log li:nth-child(2) { animation-delay: 0.8s; }
+.revealing .log li:nth-child(n+3) { animation-delay: 0.95s; }
+@keyframes ink { from { opacity: 0; filter: blur(6px); } }
+@keyframes vanish { to { opacity: 0; filter: blur(6px); } }
+@media (prefers-reduced-motion: no-preference) { .veiled .oath span { animation: ink 1.4s ease-out both; } }
+@media (prefers-reduced-motion: reduce) { .revealing * { animation: none !important; } .revealing .oath { display: none; } }
